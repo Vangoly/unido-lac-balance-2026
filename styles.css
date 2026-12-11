@@ -124,14 +124,20 @@ a.document-link:hover{background:#e3f0f5;border-color:#83b4ca;text-decoration:no
 @media(max-width:700px){.editorial-card .read-toggle{padding:10px 14px}.links:has(.editorial-action){gap:2px 14px}}
 @media(prefers-reduced-motion:reduce){.editorial-card .read-toggle,a.document-link{transition:none}}
 
-/* V1.9.19 corrected — consistent editorial image frames, with content-safe exceptions. */
-.hero-gallery-frame{aspect-ratio:16/9}
-.conference-photo .image-frame,.milestone-photo .image-frame,.photo.captioned-photo .image-frame,.photo:not(.captioned-photo){aspect-ratio:3/2;background:#edf2f5;overflow:hidden}
-.conference-photo .image-frame img,.milestone-photo .image-frame img,.photo.captioned-photo .image-frame img,.photo:not(.captioned-photo) img{display:block;width:100%;height:100%;object-fit:cover}
-/* Preserve printed covers and groups whose outer participants would otherwise be cropped. */
-.photo.publication-cover .image-frame img,.photo img[src$="/foto-05.jpg"],.photo img[src$="/foto-01.jpg"],.photo img[src$="/tci-argentina.jpg"],.photo img[src$="/pcp-bolivia.jpg"]{object-fit:contain!important;object-position:center!important;transform:none!important}
-.hero-slide[src$="/foto-05.jpg"]{object-fit:contain;transform:none!important}
+/* V1.9.20 — full-bleed photography and more prominent people-first hero. */
+@media(min-width:901px){.hero-inner{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(28px,4vw,48px)}.hero-gallery-frame{aspect-ratio:4/3}}
+.hero-gallery-frame,.conference-photo .image-frame,.milestone-photo .image-frame,.photo.captioned-photo .image-frame,.photo:not(.captioned-photo){background:transparent;overflow:hidden}
+.conference-photo .image-frame,.milestone-photo .image-frame,.photo.captioned-photo .image-frame,.photo:not(.captioned-photo){aspect-ratio:3/2}
+.conference-photo .image-frame img,.milestone-photo .image-frame img,.photo.captioned-photo .image-frame img,.photo:not(.captioned-photo) img,.hero-slide{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+/* Wider documentary groups retain the whole composition by changing the frame, not letterboxing. */
+.photo:has(img[src$="/foto-05.jpg"]){aspect-ratio:1600/801}
+.photo:has(img[src$="/foto-01.jpg"]){aspect-ratio:1326/748}
+.photo .image-frame:has(img[src$="/tci-argentina.jpg"]),.photo .image-frame:has(img[src$="/pcp-bolivia.jpg"]),.photo .image-frame:has(img[src$="/cono-sur-cop31.jpg"]),.photo .image-frame:has(img[src$="/pcp-cuba.jpg"]){aspect-ratio:16/9}
+.photo.publication-cover .image-frame{aspect-ratio:1576/1112}
+.photo.publication-cover .image-frame img{object-fit:cover;transform:none!important}
 .photo img[src$="/pcp-suriname.jpg"]{object-position:center 0%}
-.photo img[src$="/cono-sur-cop31.jpg"]{object-position:center center}
 .photo img[src$="/foto-15.jpg"]{object-position:center 50%}
-.photo.publication-cover .image-frame:hover img,.photo:hover img[src$="/cono-sur-cop31.jpg"],.photo .image-frame:hover img[src$="/cono-sur-cop31.jpg"]{transform:none}
+.country summary:focus:not(:focus-visible),.regional-details summary:focus:not(:focus-visible){outline:none}
+.country summary:focus-visible,.regional-details summary:focus-visible{outline:2px solid #00689c;outline-offset:2px;border-radius:3px}
+.article-complete .read-toggle{margin-bottom:8px}
+.article-continuation p:first-child{margin-top:0}
