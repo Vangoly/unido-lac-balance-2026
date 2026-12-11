@@ -2,7 +2,7 @@ const countries=[...document.querySelectorAll('.country')];const links=[...docum
 // Progressive disclosure: full content remains available without JavaScript.
 (()=>{const words=s=>s.trim().split(/\s+/u).filter(Boolean).length;
 const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('es',{granularity:'sentence'}):null;
-document.querySelectorAll('.country .editorial-card').forEach((a,i)=>{
+document.querySelectorAll('.country .editorial-card,.regional-story-grid .editorial-card').forEach((a,i)=>{
  const body=a.querySelector('.article-complete');if(!body||a.dataset.disclosure==='never')return;
  const total=words(body.textContent);if(total<=150&&a.dataset.disclosure!=='always')return;
  const blocks=[...body.children];if(!blocks.length||blocks.some(p=>p.tagName!=='P'||p.querySelector('a')))return;

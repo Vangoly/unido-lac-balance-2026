@@ -102,3 +102,36 @@ footer.closing{background:#103b52;color:#fff}.closing-inner{padding-top:56px;pad
 .read-toggle::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
 .read-toggle[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
 .article-continuation[hidden]{display:none!important}.editorial-card .read-toggle+.links{margin-top:8px}
+
+
+/* V1.9.19 — secondary editorial actions and source attribution */
+.editorial-card .read-toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;align-self:flex-start;min-height:44px;margin:8px 0 0;padding:10px 14px;border:1px solid transparent;border-radius:4px;background:#edf5f8;color:#00689c;font:500 15px/1.4 "Fira Sans",Arial,sans-serif;text-decoration:none;transition:background-color .15s,border-color .15s}
+.editorial-card .read-toggle:hover{background:#dcecf3;border-color:#c7dde7;text-decoration:none}
+.read-toggle::after{content:"";width:16px;height:16px;flex:none;border:0;margin:0;transform:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.read-toggle[aria-expanded="true"]::after{transform:rotate(180deg);margin:0}
+a.editorial-action{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 0;color:#00689c;font-weight:500;line-height:1.4;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+a.editorial-action:hover{text-decoration:underline;text-underline-offset:3px}
+.action-icon{flex:none;vertical-align:middle}
+.links:has(.editorial-action){display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:8px}
+.editorial-card .read-toggle+.links{margin-top:10px}
+a.document-link{background:#f4f8fa;border:1px solid #c9dfe8;border-radius:4px;color:#075b83;text-decoration:none;min-height:54px;transition:background-color .15s,border-color .15s}
+a.document-link:hover{background:#e3f0f5;border-color:#83b4ca;text-decoration:none}
+.document-link .document-arrow{display:inline-flex;align-items:center;justify-content:center}
+.editorial-card .read-toggle:focus-visible,a.editorial-action:focus-visible,a.document-link:focus-visible,.photo-credit a:focus-visible{outline:2px solid #00689c;outline-offset:3px;border-radius:4px}
+.photo-credit{display:block;font-size:12px;line-height:1.5;margin-top:5px;color:#526674}
+.photo-credit a{color:#00689c;text-decoration:underline;text-underline-offset:2px}
+.regional-story-grid{margin-top:24px;padding-bottom:24px}
+@media(max-width:700px){.editorial-card .read-toggle{padding:10px 14px}.links:has(.editorial-action){gap:2px 14px}}
+@media(prefers-reduced-motion:reduce){.editorial-card .read-toggle,a.document-link{transition:none}}
+
+/* V1.9.19 corrected — consistent editorial image frames, with content-safe exceptions. */
+.hero-gallery-frame{aspect-ratio:16/9}
+.conference-photo .image-frame,.milestone-photo .image-frame,.photo.captioned-photo .image-frame,.photo:not(.captioned-photo){aspect-ratio:3/2;background:#edf2f5;overflow:hidden}
+.conference-photo .image-frame img,.milestone-photo .image-frame img,.photo.captioned-photo .image-frame img,.photo:not(.captioned-photo) img{display:block;width:100%;height:100%;object-fit:cover}
+/* Preserve printed covers and groups whose outer participants would otherwise be cropped. */
+.photo.publication-cover .image-frame img,.photo img[src$="/foto-05.jpg"],.photo img[src$="/foto-01.jpg"],.photo img[src$="/tci-argentina.jpg"],.photo img[src$="/pcp-bolivia.jpg"]{object-fit:contain!important;object-position:center!important;transform:none!important}
+.hero-slide[src$="/foto-05.jpg"]{object-fit:contain;transform:none!important}
+.photo img[src$="/pcp-suriname.jpg"]{object-position:center 0%}
+.photo img[src$="/cono-sur-cop31.jpg"]{object-position:center center}
+.photo img[src$="/foto-15.jpg"]{object-position:center 50%}
+.photo.publication-cover .image-frame:hover img,.photo:hover img[src$="/cono-sur-cop31.jpg"],.photo .image-frame:hover img[src$="/cono-sur-cop31.jpg"]{transform:none}
