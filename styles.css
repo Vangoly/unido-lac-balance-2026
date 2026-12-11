@@ -53,3 +53,42 @@ footer.closing{background:#103b52;color:#fff}.closing-inner{padding-top:56px;pad
 /* Responsive accelerator logo: independent intrinsic proportions. */
 .accelerator-brand picture img{object-fit:contain;aspect-ratio:auto;}
 @media(max-width:700px){.accelerator-brand picture{max-width:360px}.accelerator-brand picture img{display:block;width:100%;height:auto;aspect-ratio:1100 / 412;padding:0;background:transparent;border-radius:0;margin:0}.accelerator-brand{align-items:center;justify-content:center;min-height:0}}
+
+/* V1.9.16 — visual and accessibility polish, no editorial changes */
+.accelerator-brand picture img{background:transparent;padding:0;border-radius:0;mix-blend-mode:multiply;object-fit:contain;width:min(100%,210px);height:auto;aspect-ratio:auto}
+.accelerator-band{isolation:isolate}
+.photo,.image-frame{border-radius:3px;overflow:hidden}
+.photo.captioned-photo{overflow:visible;border-radius:0}
+.photo img,.image-frame img{display:block}
+.hero-gallery-frame{border-radius:3px}
+.hero-gallery-controls button{width:44px;height:44px}
+.country-nav a{min-height:44px;display:inline-flex;align-items:center}
+.list-toolbar button,.editorial-card .read-toggle{min-height:44px}
+.list-toolbar{align-items:center}
+.document-link{max-width:100%;overflow-wrap:anywhere}
+.publication-item,.accelerator-content,.closing-grid>*{min-width:0}
+.closing-contact a{overflow-wrap:anywhere}
+@media(max-width:700px){
+ .accelerator-band{gap:24px;padding:24px}
+ .accelerator-brand picture{max-width:320px}
+ .accelerator-brand picture img{width:100%;height:auto;aspect-ratio:auto}
+ .country-nav{gap:6px}
+ .country-nav a{padding:7px 10px}
+ .story-grid{gap:28px}
+ .editorial-card .read-toggle{padding:8px 0}
+ .publication-item .document-link{align-self:flex-start}
+ .hero{padding:36px 0 44px}
+}
+@media(max-width:380px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .country summary{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 8px}
+ .country-name{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere}
+ .country summary .pcp-badge{grid-column:1;grid-row:2;justify-self:start}
+ .country summary .count{grid-column:2;grid-row:1;white-space:nowrap;margin:0}
+ .country summary .plus{grid-column:3;grid-row:1;margin:0}
+ .accelerator-band{padding:20px}
+ .publication-brand img{width:160px}
+}
+
+/* Preserve the intrinsic masthead ratio after adding dimensions. */
+.publication-brand img{height:auto;object-fit:contain}
