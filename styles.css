@@ -96,3 +96,9 @@ footer.closing{background:#103b52;color:#fff}.closing-inner{padding-top:56px;pad
 /* Distinguish article expansion from external resources; retain keyboard focus. */
 .editorial-card .read-toggle:focus-visible{outline:2px solid #00689c;outline-offset:2px;border-radius:3px}
 .editorial-card .read-toggle + .links{margin-top:8px}
+
+/* V1.9.18 — progressive disclosure */
+.editorial-card .read-toggle{display:inline-flex;align-items:center;gap:7px;margin:4px 0 0;padding:8px 0;min-height:44px;align-self:flex-start;font-size:inherit;line-height:1.4;cursor:pointer}
+.read-toggle::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.read-toggle[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+.article-continuation[hidden]{display:none!important}.editorial-card .read-toggle+.links{margin-top:8px}
