@@ -525,3 +525,6 @@ a.document-link:hover{background:#e3f0f5;border-color:#83b4ca;text-decoration:no
 @media(max-width:900px){.country-section .country-nav{grid-template-columns:repeat(4,minmax(0,1fr));}}
 @media(max-width:600px){.country-section .sidebar{margin-top:22px;}.country-section .country-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}.country-section .country-nav a{font-size:13px;}.country-section .country-search-row{gap:10px;}}
 @media(max-width:360px){.country-section .country-nav{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* V1.9.28 — field office enumerations */
+.field-numbered-list{list-style:none;counter-reset:field-item;margin:16px 0;padding:0;display:grid;gap:14px}.field-numbered-list>li{counter-increment:field-item;position:relative;padding-left:40px;min-height:28px}.field-numbered-list>li::before{content:counter(field-item);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:#eaf3f6;color:#00689c;font-weight:600;border-radius:4px}.field-numbered-list h4{font-size:1em;line-height:1.4;margin:0 0 4px;color:#173e54}.field-numbered-list .editorial-action{font-size:.9em}.image-frame:has(img[src*="paraguay-dinavisa"]){aspect-ratio:16/9}.image-frame img[src*="paraguay-dinavisa"]{width:100%;height:100%;object-fit:cover}
