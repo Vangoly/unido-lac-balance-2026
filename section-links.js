@@ -1,7 +1,7 @@
 /* Additive section deep links; existing app.js remains untouched. */
 (()=>{
  'use strict';
- const extraIds=new Set(['cooperacion-regional','hitos-conferencia','linkedin','contacto']);
+ const extraIds=new Set(['cooperacion-regional','hitos-conferencia','linkedin','contacto','vision-regional']);
  const accordions=[...document.querySelectorAll('details.country[id], details.regional-details[id]')];
  const readHash=()=>{try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}};
  const writeHash=id=>{if(readHash()!==id)history.replaceState(history.state,'','#'+encodeURIComponent(id));};
